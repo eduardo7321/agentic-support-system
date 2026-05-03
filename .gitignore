@@ -1,0 +1,40 @@
+# .gitignore
+# Ambiente virtual
+.venv/
+.venv-agents/
+venv/
+env/
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+.env
+.env.*
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Logs
+logs/
+*.log
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# Local data
+chroma-data/
+dynamodb-data/
+
+# Docker
+*.pid
+
+aws/
+*.zip

@@ -1,0 +1,17 @@
+AWS_ENDPOINT_URL=http://localstack:4566
+AWS_REGION=us-east-1
+
+SQS_QUEUE_URL=http://localstack:4566/000000000000/agent-queue
+SQS_DLQ_URL=http://localstack:4566/000000000000/agent-queue-dlq
+
+DYNAMODB_ENDPOINT=http://dynamodb-local:8000
+
+CHROMA_HOST=chroma
+CHROMA_PORT=8000
+
+AWS_ACCESS_KEY_ID=dummy
+AWS_SECRET_ACCESS_KEY=dummy
+
+SQS_QUEUE_NAME=agentic-support-queue
+
+OPENAI_API_KEY=cole-aqui-sua-chave-openai

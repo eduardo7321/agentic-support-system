@@ -1,0 +1,36 @@
+# AWS
+boto3==1.35.76
+
+# LangChain Ecosystem (versoes testadas juntas - Nov 2024)
+langchain==0.2.16
+langgraph==0.2.60
+langchain-openai==0.1.22
+langchain-community==0.2.16
+
+# Vector Store
+chromadb==0.5.23
+langchain-chroma==0.1.3
+tiktoken==0.8.0
+
+# LLM Observability (versão compatível)
+langsmith>=0.1.112,<0.2.0
+
+# Structured Logging & Utils
+structlog==24.4.0
+python-dotenv==1.0.1
+tenacity>=8.1.0,<9.0.0
+pydantic==2.10.3
+pydantic-settings==2.6.1
+aiofiles==24.1.0
+
+# OpenTelemetry
+opentelemetry-api==1.29.0
+opentelemetry-sdk==1.29.0
+
+pydantic-settings
+
+langgraph>=0.0.20
+langchain>=0.1.0
+langchain-openai>=0.0.5
+
+openai>=1.0.0

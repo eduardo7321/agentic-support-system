@@ -1,0 +1,84 @@
+# version: '3.8'
+
+services:
+  # Backend FastAPI
+  backend:
+    env_file:
+      - .env
+    build: 
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - QUEUE_URL=http://elasticmq:9324/queue/agent-queue
+      - DYNAMODB_ENDPOINT=http://dynamodb-local:8000
+    depends_on:
+      - elasticmq
+      - dynamodb-local
+    volumes:
+      - ./backend/app:/app/app
+      - ./shared:/app/shared
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  # Worker Consumer
+  worker:
+    env_file:
+      - .env
+    build:
+      context: .
+      dockerfile: worker/Dockerfile
+    environment:
+      - QUEUE_URL=http://elasticmq:9324/queue/agent-queue
+      - DYNAMODB_ENDPOINT=http://dynamodb-local:8000
+      - CHROMA_HOST=chroma
+      - CHROMA_PORT=8000      
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - AWS_REGION=us-east-1
+    depends_on:
+      - elasticmq
+      - dynamodb-local
+      - chroma
+    volumes:
+      - ./worker/app:/app/app
+      - ./shared:/app/shared
+    command: python -m app.consumer
+
+  elasticmq:
+    image: softwaremill/elasticmq
+    ports:
+      - "9324:9324"   # Porta do SQS
+      - "9325:9325"   # Porta da UI (opcional)
+    environment:
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - AWS_REGION=us-east-1
+
+  dynamodb-local:
+    image: amazon/dynamodb-local:latest
+    ports:
+      - "8001:8000"
+    command: -jar DynamoDBLocal.jar -sharedDb
+
+  chroma:
+    image: chromadb/chroma:latest
+    ports:
+      - "8002:8000"
+    volumes:
+      - chroma-data:/chroma/chroma
+
+  # Frontend (opcional)
+  # frontend:
+  #   build:
+  #     context: ./frontend
+  #     dockerfile: Dockerfile
+  #   ports:
+  #     - "3000:3000"
+  #   depends_on:
+  #     - backend
+  #   environment:
+  #     - REACT_APP_API_URL=http://localhost:8000
+
+volumes:
+  chroma-data:
