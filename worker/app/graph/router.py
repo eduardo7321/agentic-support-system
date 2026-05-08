@@ -48,12 +48,14 @@ def classify_intent(state: RouterState) -> dict:
 def process_faq(state: RouterState) -> RouterState:
     """Processa a mensagem com o agente FAQ"""
     result = faq_agent.process(state["message"], state["user_id"])
+    # 🔥 Retorna o estado com a resposta
     return {**state, "response": result, "agent_type": "faq"}
 
 
 def process_tech(state: RouterState) -> RouterState:
     """Processa a mensagem com o agente Tech"""
     result = tech_agent.process(state["message"], state["user_id"])
+    # 🔥 Retorna o estado com a resposta
     return {**state, "response": result, "agent_type": "tech"}
 
 
@@ -72,7 +74,7 @@ def build_router():
     # Adiciona as arestas condicionais
     workflow.add_conditional_edges(
         "classify",
-        lambda state: state["agent_type"],  # ← usa o valor do dicionário
+        lambda state: state["agent_type"],
         {"faq": "faq", "tech": "tech"},
     )
 
@@ -90,23 +92,12 @@ router = build_router()
 def save_graph_visualization():
     """Salva uma imagem do grafo"""
     try:
-        # Tenta gerar a imagem PNG
         img_data = router.get_graph(xray=True).draw_mermaid_png()
-
-        # Salva no sistema de arquivos
         with open("/app/langgraph_graph.png", "wb") as f:
             f.write(img_data)
-
-        print("✅ Visualização do grafo salva em /app/langgraph_graph.png")
-        print(
-            "   Para visualizar: docker cp agentic-support-system-worker-1:/app/langgraph_graph.png ."
-        )
+        print("✅ Visualização do grafo salva em /app/langgraph_graph.png", flush=True)
     except Exception as e:
-        print(f"⚠️ Não foi possível gerar a imagem: {e}")
-        print(
-            "   Alternativa: use router.get_graph().draw_mermaid() para ver o código Mermaid"
-        )
+        print(f"⚠️ Não foi possível gerar a imagem: {e}", flush=True)
 
 
-# Executa a visualização
 save_graph_visualization()

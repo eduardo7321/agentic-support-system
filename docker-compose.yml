@@ -61,6 +61,15 @@ services:
       - "8001:8000"
     command: -jar DynamoDBLocal.jar -sharedDb
 
+  dynamodb-admin:
+    image: aaronshaf/dynamodb-admin
+    ports:
+      - "8005:8001"
+    environment:
+      DYNAMO_ENDPOINT: http://dynamodb-local:8000
+    depends_on:
+      - dynamodb-local
+
   chroma:
     image: chromadb/chroma:latest
     ports:
